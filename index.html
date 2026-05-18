@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coaching for more — Redesign-Skizze</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Theme: Warm (neu) — Default */
+    --bg:#FAF6EF;
+    --bg-alt:#F2EBDD;
+    --bg-card:#FFFFFF;
+    --ink:#2A2A26;
+    --ink-soft:#5A5A52;
+    --ink-mute:#8A877F;
+    --line:#E6DFD0;
+    --olive:#4A5D3A;
+    --olive-dark:#36462B;
+    --olive-light:#7A8E6A;
+    --terra:#C97B5A;
+    --terra-soft:#E6B89F;
+    --sand:#D9C9A8;
+    --gold:#B8975C;
+    --shadow-sm:0 1px 2px rgba(54,70,43,.06), 0 4px 12px rgba(54,70,43,.04);
+    --shadow:0 4px 16px rgba(54,70,43,.08), 0 12px 32px rgba(54,70,43,.05);
+    --radius:14px;
+    --radius-sm:10px;
+    --radius-lg:24px;
+  }
+  /* Theme: Original (weiß mit blauen Akzenten) */
+  [data-theme="cool"]{
+    --bg:#FFFFFF;
+    --bg-alt:#F5F7FA;          /* fast weiß mit zartem Blau-Hauch */
+    --bg-card:#FFFFFF;
+    --ink:#1F2A33;
+    --ink-soft:#4A5966;
+    --ink-mute:#8A929B;
+    --line:#E8ECF0;
+    --olive:#3A6B8C;           /* Blau als Primary */
+    --olive-dark:#1F4763;      /* dunkles Blau */
+    --olive-light:#7BA0BA;     /* helles Blau */
+    --terra:#3A6B8C;           /* einheitlich Blau */
+    --terra-soft:#C2D6E5;
+    --sand:#DCE5ED;            /* kühles Neutral statt Sand */
+    --gold:#7BA0BA;            /* gleicht olive-light */
+    --shadow-sm:0 1px 2px rgba(31,71,99,.05), 0 4px 12px rgba(31,71,99,.04);
+    --shadow:0 4px 16px rgba(31,71,99,.07), 0 12px 32px rgba(31,71,99,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:400;line-height:1.15;letter-spacing:-0.01em;color:var(--ink)}
+  h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300}
+  h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:400}
+  h3{font-size:1.4rem;font-weight:500}
+  h4{font-size:1.1rem;font-weight:500}
+  p{color:var(--ink-soft)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ===== Header / Nav ===== */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:nowrap}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces';font-size:1.15rem;color:var(--olive-dark);font-weight:500;cursor:pointer;flex-shrink:0;white-space:nowrap}
+  .brand-mark{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--olive),var(--olive-light));display:grid;place-items:center;color:#fff;font-family:'Fraunces';font-style:italic;font-size:18px;flex-shrink:0}
+  .nav-links{display:flex;align-items:center;gap:2px;flex-wrap:nowrap;min-width:0}
+  .nav-link{padding:8px 11px;border-radius:8px;font-size:14px;color:var(--ink-soft);cursor:pointer;transition:.18s ease;font-weight:500;white-space:nowrap}
+  .nav-link:hover{background:var(--bg-alt);color:var(--olive-dark)}
+  .nav-link.active{color:var(--olive-dark);background:var(--bg-alt)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:99px;font-size:14.5px;font-weight:500;cursor:pointer;border:none;transition:.2s;font-family:inherit;text-align:center;white-space:nowrap;flex-shrink:0}
+  .btn-primary{background:var(--olive);color:#fff}
+  .btn-primary:hover{background:var(--olive-dark)}
+  .btn-outline{background:transparent;color:var(--olive-dark);border:1.5px solid var(--olive)}
+  .btn-outline:hover{background:var(--olive);color:#fff}
+  .btn-text{background:transparent;color:var(--olive-dark);padding:11px 0}
+  .btn-text:hover{color:var(--terra)}
+  .btn-lg{padding:14px 26px;font-size:15.5px}
+
+  /* ===== Sections ===== */
+  .page{display:none;animation:fade .3s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  section{padding:72px 28px}
+  .wrap{max-width:1180px;margin:0 auto}
+  .wrap-narrow{max-width:780px;margin:0 auto}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:14px}
+  .lead{font-size:1.15rem;color:var(--ink-soft);line-height:1.7;max-width:640px}
+
+  /* ===== Hero ===== */
+  .hero{padding:60px 28px 90px;background:linear-gradient(180deg,var(--bg) 0%, var(--bg-alt) 100%)}
+  .hero-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+  .hero h1{margin-bottom:22px}
+  .hero h1 em{font-style:italic;color:var(--olive);font-weight:400}
+  .hero-sub{font-size:1.18rem;color:var(--ink-soft);margin-bottom:32px;line-height:1.65;max-width:520px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+  .hero-meta{display:flex;gap:28px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line)}
+  .hero-meta div{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-mute)}
+  .hero-meta strong{color:var(--olive-dark);font-weight:600;font-size:1.4rem;font-family:'Fraunces'}
+  .hero-img{position:relative}
+  .hero-img-frame{aspect-ratio:4/5;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--sand) 0%,var(--gold) 100%);position:relative;overflow:hidden;box-shadow:var(--shadow);display:grid;place-items:center}
+  .hero-img-frame::after{content:'Bild';color:rgba(255,255,255,.7);font-family:'Fraunces';font-style:italic;font-size:1.1rem;letter-spacing:.1em}
+  .hero-badge{position:absolute;bottom:-22px;left:-22px;background:#fff;padding:16px 20px;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;max-width:240px}
+  .hero-badge-icon{width:42px;height:42px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+  .hero-badge small{display:block;font-size:11px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+  .hero-badge span{font-size:13.5px;color:var(--ink);font-weight:500;line-height:1.3}
+
+  /* ===== Trust strip ===== */
+  .trust{padding:28px 28px;background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .trust-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-around;align-items:center;gap:32px;flex-wrap:wrap;font-size:13px;color:var(--ink-mute);font-weight:500;letter-spacing:.04em}
+  .trust span{display:flex;align-items:center;gap:8px}
+  .trust span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--olive-light)}
+
+  /* ===== Section: For whom ===== */
+  .section-head{text-align:center;max-width:680px;margin:0 auto 56px}
+  .section-head p{font-size:1.05rem;margin-top:14px}
+  .cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .pcard{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:.25s;cursor:pointer}
+  .pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--olive-light)}
+  .pcard-icon{width:48px;height:48px;border-radius:12px;background:var(--bg-alt);display:grid;place-items:center;margin-bottom:18px;color:var(--olive);font-size:22px}
+  .pcard h3{margin-bottom:10px}
+  .pcard p{font-size:14.5px;line-height:1.6}
+  .pcard-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:var(--olive-dark);font-size:14px;font-weight:500}
+  .pcard-link::after{content:'→';transition:.2s}
+  .pcard:hover .pcard-link::after{transform:translateX(4px)}
+
+  /* ===== Offerings ===== */
+  .alt-section{background:var(--bg-alt)}
+  .offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+  .offer{background:var(--bg-card);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+  .offer-img{aspect-ratio:16/9;background:linear-gradient(135deg,var(--olive-light),var(--olive));position:relative;overflow:hidden;display:grid;place-items:center}
+  .offer-img.terra{background:linear-gradient(135deg,var(--terra-soft),var(--terra))}
+  .offer-img.sand{background:linear-gradient(135deg,var(--sand),var(--gold))}
+  .offer-img.dark{background:linear-gradient(135deg,var(--olive-dark),var(--ink))}
+  .offer-img::after{content:'Bild';color:rgba(255,255,255,.55);font-family:'Fraunces';font-style:italic;font-size:.95rem;letter-spacing:.08em}
+  .offer-img-label{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.95);color:var(--olive-dark);padding:6px 12px;border-radius:99px;font-size:11.5px;font-weight:600;letter-spacing:.04em}
+  .offer-body{padding:28px;flex:1;display:flex;flex-direction:column}
+  .offer h3{margin-bottom:8px}
+  .offer-meta{display:flex;gap:18px;font-size:13px;color:var(--ink-mute);margin-bottom:14px}
+  .offer-meta span{display:flex;align-items:center;gap:5px}
+  .offer p{font-size:14.5px;flex:1}
+  .offer-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .offer-price{font-family:'Fraunces';font-size:1.35rem;color:var(--olive-dark);font-weight:500}
+  .offer-price small{font-size:12px;color:var(--ink-mute);font-family:'Inter';font-weight:400;display:block;margin-top:-2px}
+
+  /* ===== About preview ===== */
+  .about-prev{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+  .about-img{aspect-ratio:4/5;border-radius:var(--radius);background:linear-gradient(135deg,var(--sand),var(--gold));box-shadow:var(--shadow);display:grid;place-items:center}
+  .about-img::after{content:'Bild';color:rgba(255,255,255,.7);font-family:'Fraunces';font-style:italic;font-size:1rem;letter-spacing:.1em}
+  .about-prev blockquote{font-family:'Fraunces';font-size:1.5rem;font-style:italic;color:var(--ink);line-height:1.4;margin:24px 0;padding-left:18px;border-left:3px solid var(--terra)}
+  .about-sig{margin-top:8px;font-family:'Fraunces';font-size:1.15rem;color:var(--olive-dark)}
+
+  /* ===== Process steps ===== */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;position:relative}
+  .step{position:relative;padding:0 8px}
+  .step-num{width:54px;height:54px;border-radius:50%;background:var(--bg-alt);color:var(--olive-dark);display:grid;place-items:center;font-family:'Fraunces';font-size:1.5rem;font-weight:500;margin-bottom:18px;border:1.5px solid var(--olive-light)}
+  .step h3{margin-bottom:8px;font-size:1.25rem}
+  .step p{font-size:14.5px}
+
+  /* ===== Testimonials ===== */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .testi{background:var(--bg-card);border-radius:var(--radius);padding:30px;border:1px solid var(--line);position:relative}
+  .testi-stars{color:var(--gold);margin-bottom:14px;font-size:14px;letter-spacing:2px}
+  .testi p{font-size:14.5px;color:var(--ink);line-height:1.65;font-style:italic;margin-bottom:18px}
+  .testi-author{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+  .testi-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--terra-soft),var(--terra));color:#fff;display:grid;place-items:center;font-family:'Fraunces';font-weight:500;font-size:15px}
+  .testi-name{font-size:14px;color:var(--ink);font-weight:500}
+  .testi-date{font-size:12px;color:var(--ink-mute)}
+
+  /* ===== Booking widget ===== */
+  .booking{background:var(--olive-dark);color:#F2EBDD;border-radius:var(--radius-lg);padding:56px 48px;display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center;box-shadow:var(--shadow)}
+  .booking h2{color:#fff}
+  .booking p{color:rgba(242,235,221,.78);margin-top:14px}
+  .booking-types{background:rgba(255,255,255,.06);border-radius:var(--radius);padding:8px}
+  .booking-type{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-radius:10px;cursor:pointer;transition:.2s}
+  .booking-type:hover{background:rgba(255,255,255,.08)}
+  .booking-type + .booking-type{border-top:1px solid rgba(255,255,255,.08)}
+  .bt-left{display:flex;align-items:center;gap:14px}
+  .bt-icon{width:42px;height:42px;border-radius:10px;background:rgba(201,123,90,.2);color:var(--terra-soft);display:grid;place-items:center;font-size:18px}
+  .bt-info h4{color:#fff;font-family:'Inter';font-weight:500;font-size:15px;margin-bottom:2px}
+  .bt-info small{color:rgba(242,235,221,.6);font-size:12.5px}
+  .bt-cta{color:var(--terra-soft);font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px}
+
+  /* ===== FAQ ===== */
+  .faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .faq{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px;cursor:pointer;transition:.2s}
+  .faq:hover{border-color:var(--olive-light)}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;font-weight:500;color:var(--ink);font-size:15.5px}
+  .faq-q::after{content:'+';font-size:24px;color:var(--olive);font-weight:300;transition:.2s}
+  .faq.open .faq-q::after{transform:rotate(45deg)}
+  .faq-a{display:none;padding-top:14px;color:var(--ink-soft);font-size:14.5px}
+  .faq.open .faq-a{display:block}
+
+  /* ===== Footer ===== */
+  footer{background:var(--olive-dark);color:#F2EBDD;padding:60px 28px 28px}
+  .foot-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(242,235,221,.12)}
+  .foot-brand{font-family:'Fraunces';font-size:1.4rem;margin-bottom:14px;color:#fff}
+  .foot-tag{color:rgba(242,235,221,.7);font-size:14px;line-height:1.65;max-width:280px}
+  footer h4{color:#fff;font-family:'Inter';font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;font-weight:600}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .foot-col a{color:rgba(242,235,221,.72);font-size:14px}
+  .foot-col a:hover{color:var(--terra-soft)}
+  .foot-bottom{max-width:1180px;margin:24px auto 0;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:rgba(242,235,221,.5);flex-wrap:wrap;gap:12px}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:14px;color:#fff;transition:.2s}
+  .foot-social a:hover{background:var(--terra)}
+
+  /* ===== Sub-page hero ===== */
+  .subhero{padding:80px 28px 56px;background:linear-gradient(180deg,var(--bg-alt) 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+  .subhero .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+  .subhero h1{margin-bottom:14px;max-width:680px}
+  .subhero p{font-size:1.1rem;max-width:560px}
+  .crumb{font-size:13px;color:var(--ink-mute);margin-bottom:18px}
+  .crumb span{color:var(--terra)}
+
+  /* ===== About full ===== */
+  .about-full{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start}
+  .about-sidebar{position:sticky;top:120px}
+  .about-portrait{aspect-ratio:3/4;border-radius:var(--radius);background:linear-gradient(135deg,var(--sand),var(--gold));margin-bottom:24px;box-shadow:var(--shadow);display:grid;place-items:center}
+  .about-portrait::after{content:'Portrait';color:rgba(255,255,255,.7);font-family:'Fraunces';font-style:italic;font-size:1rem;letter-spacing:.1em}
+  .qual-list{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .qual-list h4{margin-bottom:14px;color:var(--olive-dark)}
+  .qual-list ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .qual-list li{font-size:13.5px;color:var(--ink-soft);padding-left:18px;position:relative}
+  .qual-list li::before{content:'✓';position:absolute;left:0;color:var(--olive)}
+  .about-body h2{margin:32px 0 14px}
+  .about-body h2:first-child{margin-top:0}
+  .about-body p{margin-bottom:16px}
+  .values{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+  .value{background:var(--bg-card);padding:22px;border-radius:var(--radius-sm);border:1px solid var(--line)}
+  .value h4{color:var(--olive-dark);margin-bottom:6px}
+  .value p{font-size:13.5px;margin:0}
+
+  /* ===== Wingwave ===== */
+  .ww-explain{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .ww-visual{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--terra-soft),var(--terra) 60%,var(--olive-dark));box-shadow:var(--shadow);position:relative;display:grid;place-items:center}
+  .ww-visual span{font-family:'Fraunces';color:#fff;font-size:3rem;letter-spacing:.06em;font-weight:300}
+  .ww-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+  .ww-step{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+  .ww-step-num{font-family:'Fraunces';color:var(--terra);font-size:2rem;font-weight:400;display:block;margin-bottom:8px}
+  .ww-step h4{font-size:.95rem;margin-bottom:6px}
+  .ww-step p{font-size:13px;margin:0}
+
+  /* ===== Events ===== */
+  .events-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .event{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;gap:0}
+  .event-date{flex-shrink:0;width:110px;background:var(--olive);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px 10px}
+  .event-date .day{font-family:'Fraunces';font-size:2.2rem;font-weight:400;line-height:1}
+  .event-date .month{font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-top:4px;opacity:.85}
+  .event-date .year{font-size:11px;opacity:.6;margin-top:2px}
+  .event-body{padding:22px 24px;flex:1}
+  .event-tag{display:inline-block;background:var(--bg-alt);color:var(--olive-dark);font-size:11px;padding:3px 10px;border-radius:99px;font-weight:500;letter-spacing:.04em;margin-bottom:10px}
+  .event-body h3{font-size:1.15rem;margin-bottom:8px}
+  .event-meta{display:flex;gap:16px;font-size:12.5px;color:var(--ink-mute);margin-top:12px}
+
+  /* ===== Pricing ===== */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .price-card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:36px 32px;display:flex;flex-direction:column;position:relative}
+  .price-card.feat{border:2px solid var(--olive);background:linear-gradient(180deg,#fff,var(--bg-alt))}
+  .price-card.feat::before{content:'Beliebt';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--terra);color:#fff;padding:5px 16px;border-radius:99px;font-size:11.5px;font-weight:600;letter-spacing:.04em}
+  .price-card h3{margin-bottom:6px;color:var(--olive-dark)}
+  .price-card .sub{font-size:13.5px;color:var(--ink-mute);margin-bottom:24px}
+  .price-amt{font-family:'Fraunces';font-size:2.6rem;color:var(--ink);font-weight:400;margin-bottom:6px}
+  .price-amt small{font-size:1rem;color:var(--ink-mute);font-family:'Inter';font-weight:400;margin-left:4px}
+  .price-card ul{list-style:none;margin:24px 0;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;flex:1}
+  .price-card li{font-size:14px;color:var(--ink-soft);padding-left:24px;position:relative}
+  .price-card li::before{content:'✓';position:absolute;left:0;color:var(--olive);font-weight:600}
+
+  /* ===== Booking flow page ===== */
+  .booking-flow{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+  .booking-stepper{display:flex;flex-direction:column;gap:0;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:8px;position:sticky;top:120px}
+  .step-row{display:flex;align-items:center;gap:14px;padding:16px;border-radius:10px;cursor:pointer;transition:.2s}
+  .step-row.active{background:var(--bg-alt)}
+  .step-row.done .step-circle{background:var(--olive);color:#fff}
+  .step-circle{width:30px;height:30px;border-radius:50%;background:var(--bg-alt);color:var(--ink-mute);display:grid;place-items:center;font-size:13px;font-weight:600;flex-shrink:0;border:1.5px solid var(--line)}
+  .step-row.active .step-circle{background:var(--terra);color:#fff;border-color:var(--terra)}
+  .step-row h4{font-size:14.5px;color:var(--ink);margin-bottom:2px;font-family:'Inter';font-weight:500}
+  .step-row small{font-size:12px;color:var(--ink-mute)}
+  .booking-panel{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:36px}
+  .booking-panel h2{font-size:1.6rem;margin-bottom:8px}
+  .booking-panel > p{margin-bottom:28px}
+  .type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .type-card{border:1.5px solid var(--line);border-radius:var(--radius);padding:24px;cursor:pointer;transition:.2s;background:var(--bg)}
+  .type-card:hover{border-color:var(--olive-light);transform:translateY(-2px)}
+  .type-card.selected{border-color:var(--olive);background:var(--bg-alt)}
+  .type-card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+  .type-card h4{color:var(--olive-dark);font-size:1.05rem}
+  .type-card .type-price{font-family:'Fraunces';color:var(--terra);font-size:1.2rem}
+  .type-card .type-price.free{color:var(--olive)}
+  .type-card p{font-size:13.5px;margin:6px 0 12px}
+  .type-card .type-meta{display:flex;gap:12px;font-size:12px;color:var(--ink-mute)}
+
+  /* Calendar ----- */
+  .cal{margin-top:8px}
+  .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .cal-head h3{font-size:1.15rem}
+  .cal-nav{display:flex;gap:8px}
+  .cal-nav button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;color:var(--olive-dark)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal-dow{font-size:11px;color:var(--ink-mute);text-align:center;padding:8px 0;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  .cal-day{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;cursor:pointer;font-size:14px;color:var(--ink-soft);transition:.15s;border:1px solid transparent}
+  .cal-day.muted{color:var(--ink-mute);opacity:.4;cursor:default}
+  .cal-day.avail{background:var(--bg-alt);color:var(--olive-dark);font-weight:500}
+  .cal-day.avail:hover{background:var(--olive);color:#fff}
+  .cal-day.selected{background:var(--olive);color:#fff;font-weight:600}
+  .cal-day.none{cursor:default;color:var(--ink-mute)}
+  .slots{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+  .slots h4{margin-bottom:14px;font-family:'Inter';font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--ink-mute);text-transform:uppercase}
+  .slot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .slot{padding:12px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:14px;cursor:pointer;transition:.15s;background:var(--bg)}
+  .slot:hover{border-color:var(--olive);color:var(--olive-dark)}
+  .slot.selected{background:var(--olive);color:#fff;border-color:var(--olive)}
+
+  /* Form ----- */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form-row{display:flex;flex-direction:column;gap:6px}
+  .form-row.full{grid-column:1 / -1}
+  .form-row label{font-size:13px;color:var(--ink-soft);font-weight:500}
+  .form-row input, .form-row textarea, .form-row select{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-family:inherit;font-size:14px;color:var(--ink)}
+  .form-row input:focus, .form-row textarea:focus{outline:none;border-color:var(--olive)}
+  .form-row textarea{min-height:100px;resize:vertical}
+  .summary{background:var(--bg-alt);padding:18px 22px;border-radius:var(--radius-sm);margin-bottom:24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13.5px}
+  .summary div small{display:block;color:var(--ink-mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+  .summary div span{color:var(--ink);font-weight:500}
+
+  /* Contact ----- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+  .contact-info{display:flex;flex-direction:column;gap:22px}
+  .contact-block{background:var(--bg-card);padding:24px;border-radius:var(--radius);border:1px solid var(--line)}
+  .contact-block h4{color:var(--olive-dark);margin-bottom:10px}
+  .contact-block p, .contact-block a{font-size:14px;color:var(--ink-soft);line-height:1.6}
+  .contact-block a:hover{color:var(--olive)}
+  .map{aspect-ratio:16/10;background:linear-gradient(135deg,var(--bg-alt),var(--olive-light));border-radius:var(--radius);position:relative;overflow:hidden;border:1px solid var(--line)}
+  .map::before{content:'📍 Solothurn';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:10px 18px;border-radius:99px;font-size:13px;color:var(--olive-dark);font-weight:500;box-shadow:var(--shadow-sm)}
+
+  /* Responsive ----- */
+  @media (max-width:900px){
+    .hero-grid,.about-prev,.ww-explain,.about-full,.booking,.booking-flow,.contact-grid,.foot-inner{grid-template-columns:1fr;gap:32px}
+    .cards-3,.testi-grid,.steps,.offer-grid,.events-grid,.pricing,.ww-steps,.values,.type-grid{grid-template-columns:1fr 1fr}
+    .nav-inner{flex-wrap:wrap}
+    .nav-links{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding-bottom:4px}
+    section{padding:56px 22px}
+    .booking{padding:36px 28px}
+    .about-sidebar,.booking-stepper{position:static}
+  }
+  @media (max-width:600px){
+    .cards-3,.testi-grid,.steps,.offer-grid,.events-grid,.pricing,.ww-steps,.values,.type-grid,.form-grid{grid-template-columns:1fr}
+    .slot-grid{grid-template-columns:repeat(2,1fr)}
+  }
+
+  /* ===== Theme Switcher (Demo-Helfer) ===== */
+  .theme-switch{position:fixed;bottom:22px;right:22px;z-index:200;background:var(--bg-card);border:1px solid var(--line);border-radius:99px;padding:6px;display:flex;gap:4px;box-shadow:var(--shadow);font-family:'Inter';align-items:center}
+  .theme-switch-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;padding:0 12px 0 14px}
+  .theme-opt{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;cursor:pointer;font-size:13px;color:var(--ink-soft);transition:.2s;font-weight:500;border:none;background:transparent;font-family:inherit}
+  .theme-opt:hover{color:var(--ink)}
+  .theme-opt.active{background:var(--bg-alt);color:var(--olive-dark)}
+  .theme-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(0,0,0,.08);flex-shrink:0}
+  .theme-dot.warm{background:linear-gradient(135deg,#4A5D3A 0%,#C97B5A 100%)}
+  .theme-dot.cool{background:linear-gradient(135deg,#3A6B8C 0%,#FFFFFF 100%)}
+  @media (max-width:600px){
+    .theme-switch{bottom:14px;right:14px}
+    .theme-switch-label{display:none}
+    .theme-opt{padding:8px 10px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand" onclick="go('home')">
+        <div class="brand-mark">y</div>
+        <span>Coaching for more</span>
+      </div>
+      <div class="nav-links">
+        <span class="nav-link active" data-nav="home" onclick="go('home')">Home</span>
+        <span class="nav-link" data-nav="ueber" onclick="go('ueber')">Über Yvonne</span>
+        <span class="nav-link" data-nav="angebote" onclick="go('angebote')">Angebote</span>
+        <span class="nav-link" data-nav="wingwave" onclick="go('wingwave')">wingwave®</span>
+        <span class="nav-link" data-nav="events" onclick="go('events')">Events</span>
+        <span class="nav-link" data-nav="preise" onclick="go('preise')">Honorar</span>
+        <span class="nav-link" data-nav="kontakt" onclick="go('kontakt')">Kontakt</span>
+      </div>
+      <button class="btn btn-primary" onclick="go('buchen')">Termin buchen →</button>
+    </div>
+  </nav>
+
+  <!-- ============ HOME ============ -->
+  <div class="page active" id="page-home">
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Praxis am Rossmarktplatz · Solothurn</span>
+          <h1>Klarheit finden,<br/>wenn das Leben sich <em>fremdgesteuert</em> anfühlt.</h1>
+          <p class="hero-sub">Coaching, wingwave® und psychologische Begleitung für Menschen, die mehr wollen als nur funktionieren — empathisch, strukturiert, mit Tiefgang.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" onclick="go('buchen')">Kostenloses Kennenlerngespräch</button>
+            <button class="btn btn-text" onclick="go('angebote')">Angebote ansehen →</button>
+          </div>
+          <div class="hero-meta">
+            <div><strong>15 Min.</strong> Kennenlernen am Telefon</div>
+            <div><strong>ISO</strong> wingwave® zertifiziert</div>
+            <div><strong>SCA</strong> Swiss Coaching Association</div>
+          </div>
+        </div>
+        <div class="hero-img">
+          <div class="hero-img-frame"></div>
+          <div class="hero-badge">
+            <div class="hero-badge-icon">✓</div>
+            <div>
+              <small>Kennenlerngespräch</small>
+              <span>15 Min. am Telefon · kostenlos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust">
+      <div class="trust-inner">
+        <span>Certified wingwave®-Coach</span>
+        <span>Dipl. Persönlichkeits- & Life Coach CIS</span>
+        <span>Dipl. Resilienz- & Stress Coach CIS</span>
+        <span>Swiss Coaching Association</span>
+      </div>
+    </div>
+
+    <!-- For whom -->
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Drei Coaching-Bereiche</span>
+          <h2>Wobei ich dich begleite</h2>
+          <p>Coaching for more nimmt dich auf allen Ebenen wahr — Körper, Geist, Gefühl, Seele, Beziehungen und Systeme.</p>
+        </div>
+        <div class="cards-3">
+          <div class="pcard" onclick="go('angebote')">
+            <div class="pcard-icon">◯</div>
+            <h3>Stress- und Resilienzcoaching</h3>
+            <p>Wenn du dich ausgelaugt, fremdgesteuert und ständig am Rennen fühlst. Wir reflektieren deine Muster und stärken deine Resilienz.</p>
+            <span class="pcard-link">Mehr erfahren</span>
+          </div>
+          <div class="pcard" onclick="go('wingwave')">
+            <div class="pcard-icon">≈</div>
+            <h3>wingwave®</h3>
+            <p>Wirksames Kurzzeit-Coaching für Prüfungsängste, Blockaden, Traumata, Phobien und Spitzenleistung. ISO-zertifiziert.</p>
+            <span class="pcard-link">wingwave entdecken</span>
+          </div>
+          <div class="pcard" onclick="go('angebote')">
+            <div class="pcard-icon">↗</div>
+            <h3>Persönlichkeits- und Lifecoaching</h3>
+            <p>Bei Trennungen, schwierigen Beziehungen, Vertrauensverlust und Selbstwert-Themen — integral-psychologische Prozessbegleitung.</p>
+            <span class="pcard-link">Coaching ansehen</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offerings -->
+    <section class="alt-section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Mein Angebot</span>
+          <h2>Vier Formate, ein Ziel: dein Weg vorwärts</h2>
+        </div>
+        <div class="offer-grid">
+          <div class="offer">
+            <div class="offer-img"><span class="offer-img-label">Coaching</span></div>
+            <div class="offer-body">
+              <h3>Einzel-Coaching</h3>
+              <div class="offer-meta"><span>⏱ 60 oder 90 Min.</span><span>📍 Praxis · Zoom · Spaziergang</span></div>
+              <p>Strukturierte 1:1 Begleitung bei Stress, Resilienz, Persönlichkeits- und Lifecoaching. Empathisch, lösungsorientiert, mit Tiefgang.</p>
+              <div class="offer-foot">
+                <div class="offer-price">CHF 150<small>60 Min. · 90 Min. CHF 225</small></div>
+                <button class="btn btn-outline" onclick="go('buchen')">Buchen</button>
+              </div>
+            </div>
+          </div>
+          <div class="offer">
+            <div class="offer-img terra"><span class="offer-img-label">wingwave®</span></div>
+            <div class="offer-body">
+              <h3>wingwave®-Coaching</h3>
+              <div class="offer-meta"><span>⏱ 60 oder 90 Min.</span><span>📍 Solothurn</span></div>
+              <p>Kurzzeit-Coaching mit wachen REM-Phasen (Augenbewegungen) für Blockaden, Prüfungsangst, Phobien, Traumata, Spitzenleistung. ISO-zertifiziert.</p>
+              <div class="offer-foot">
+                <div class="offer-price">CHF 150<small>60 Min. · 90 Min. CHF 225</small></div>
+                <button class="btn btn-outline" onclick="go('buchen')">Buchen</button>
+              </div>
+            </div>
+          </div>
+          <div class="offer">
+            <div class="offer-img sand"><span class="offer-img-label">Paare/Gruppen</span></div>
+            <div class="offer-body">
+              <h3>Coaching für Paare oder Gruppen</h3>
+              <div class="offer-meta"><span>⏱ 60 oder 90 Min.</span><span>👥 ab 2 Personen</span></div>
+              <p>Coaching im Paar- oder Gruppensetting (ab 2 Personen). Für gemeinsame Themen, Beziehungsdynamiken oder Team-Reflexion.</p>
+              <div class="offer-foot">
+                <div class="offer-price">CHF 180<small>60 Min. · 90 Min. CHF 270</small></div>
+                <button class="btn btn-outline" onclick="go('buchen')">Buchen</button>
+              </div>
+            </div>
+          </div>
+          <div class="offer">
+            <div class="offer-img dark"><span class="offer-img-label">Gruppe</span></div>
+            <div class="offer-body">
+              <h3>Workshops & Meditationen</h3>
+              <div class="offer-meta"><span>⏱ verschieden</span><span>📍 Praxis Solothurn</span></div>
+              <p>Geführte Meditationen (Dankbarkeit, Selbstheilung, Achtsamkeit & Selbstliebe) sowie thematische Workshops wie "Inneres Kind heilen".</p>
+              <div class="offer-foot">
+                <div class="offer-price">ab CHF 30<small>Meditation 60 Min.</small></div>
+                <button class="btn btn-outline" onclick="go('events')">Events ansehen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About preview -->
+    <section>
+      <div class="wrap">
+        <div class="about-prev">
+          <div class="about-img"></div>
+          <div>
+            <span class="eyebrow">Über mich</span>
+            <h2>Yvonne Lüdi</h2>
+            <blockquote>«Ich sehe nicht nur das, was sichtbar ist. Ich sehe dich.»</blockquote>
+            <p>Psychologische Begleiterin, Stärkefinderin & Herzensmensch. Mit Tiefgang. Mit Struktur. Mit Herz.</p>
+            <p style="margin-top:14px">Ich verbinde psychologisches Wissen, Neurosystemische Arbeit, Coaching-Know-how und langjährige Erfahrung im medizinischen Umfeld zu einem ganzheitlichen Ansatz.</p>
+            <div style="margin-top:28px;display:flex;gap:12px">
+              <button class="btn btn-primary" onclick="go('ueber')">Mehr über mich</button>
+              <button class="btn btn-text" onclick="go('buchen')">Termin vereinbaren →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="alt-section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">So läuft es ab</span>
+          <h2>In drei Schritten zu deinem Coaching</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Kennenlernen</h3>
+            <p>15 Minuten am Telefon, kostenlos & unverbindlich. Wir klären dein Anliegen und schauen, ob es passt.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Erste Sitzung</h3>
+            <p>60 oder 90 Minuten — die Sitzung richtet sich nach deinen Bedürfnissen und Themen. In der Praxis, online oder beim Spaziergang.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Dein Prozess</h3>
+            <p>Einzeln oder im 3er-Package. Wir arbeiten mit klarer Zielfindung, Reflexion und deinen vorhandenen Ressourcen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Klientenstimmen</span>
+          <h2>Was Menschen über die Arbeit sagen</h2>
+        </div>
+        <div class="testi-grid">
+          <div class="testi">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Yvonne Lüdi ist ein wahrer Geheimtipp. Ihr ganzheitliches Menschenbild und ihr Fachwissen schaffen Perspektiven, wo Psychotherapie manchmal an ihre Grenzen kommt."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">S</div>
+              <div><div class="testi-name">Sabine</div><div class="testi-date">März 2026</div></div>
+            </div>
+          </div>
+          <div class="testi">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Was mich jahrelang hinderte, konnte ich erkennen und auflösen. Ich werde definitiv weitere Coachings buchen — soo wertvoll!"</p>
+            <div class="testi-author">
+              <div class="testi-avatar">S</div>
+              <div><div class="testi-name">Sara</div><div class="testi-date">Juni 2025</div></div>
+            </div>
+          </div>
+          <div class="testi">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Ihre souveräne Art schafft Vertrauen. Die klare Zieldefinition zu Beginn war für meinen Prozess besonders wertvoll. Spürbare Leichtigkeit."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">A</div>
+              <div><div class="testi-name">Anonym</div><div class="testi-date">November 2025</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:36px">
+          <button class="btn btn-text">Alle Stimmen ansehen →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking widget on home -->
+    <section>
+      <div class="wrap">
+        <div class="booking">
+          <div>
+            <span class="eyebrow" style="color:var(--terra-soft)">Termin buchen</span>
+            <h2>Bereit für den nächsten Schritt?</h2>
+            <p>Wähle das passende Format — buche direkt online. Keine Wartezeit, keine Telefonschlaufe.</p>
+          </div>
+          <div class="booking-types">
+            <div class="booking-type" onclick="go('buchen')">
+              <div class="bt-left">
+                <div class="bt-icon">☎</div>
+                <div class="bt-info"><h4>Kennenlerngespräch</h4><small>15 Min. · am Telefon · kostenlos</small></div>
+              </div>
+              <span class="bt-cta">Termin wählen →</span>
+            </div>
+            <div class="booking-type" onclick="go('buchen')">
+              <div class="bt-left">
+                <div class="bt-icon">◐</div>
+                <div class="bt-info"><h4>Einzel-Coaching</h4><small>60 Min. CHF 150 · 90 Min. CHF 225</small></div>
+              </div>
+              <span class="bt-cta">Termin wählen →</span>
+            </div>
+            <div class="booking-type" onclick="go('buchen')">
+              <div class="bt-left">
+                <div class="bt-icon">≈</div>
+                <div class="bt-info"><h4>wingwave®-Coaching</h4><small>60 Min. CHF 150 · 90 Min. CHF 225</small></div>
+              </div>
+              <span class="bt-cta">Termin wählen →</span>
+            </div>
+            <div class="booking-type" onclick="go('buchen')">
+              <div class="bt-left">
+                <div class="bt-icon">👥</div>
+                <div class="bt-info"><h4>Paare/Gruppen-Coaching</h4><small>60 Min. CHF 180 · 90 Min. CHF 270</small></div>
+              </div>
+              <span class="bt-cta">Termin wählen →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="alt-section">
+      <div class="wrap-narrow">
+        <div class="section-head">
+          <span class="eyebrow">Häufige Fragen</span>
+          <h2>Was du vor dem ersten Termin wissen willst</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq" onclick="this.classList.toggle('open')">
+            <div class="faq-q">Was ist der Unterschied zwischen Coaching und wingwave®?</div>
+            <div class="faq-a">Coaching ist ein Prozess, in dem wir gemeinsam Themen reflektieren und Lösungen erarbeiten. wingwave® ist eine spezifische Kurzzeit-Methode mit «wachen» REM-Phasen (geführten Augenbewegungen), die besonders schnell und wirksam bei Blockaden, Ängsten, Phobien oder Traumata wirkt — von Diplom-Psychologen entwickelt, mit über 20 Hochschulstudien bestätigt, ISO-zertifiziert.</div>
+          </div>
+          <div class="faq" onclick="this.classList.toggle('open')">
+            <div class="faq-q">Wie lange dauert eine Sitzung?</div>
+            <div class="faq-a">60 oder 90 Minuten — die Dauer richtet sich ganz nach deinen Bedürfnissen und den Themen, die du mitbringst. Bei Einzel-Coaching nach den 60 Min. immer im 15-Minuten-Takt verlängerbar.</div>
+          </div>
+          <div class="faq" onclick="this.classList.toggle('open')">
+            <div class="faq-q">Übernimmt die Krankenkasse die Kosten?</div>
+            <div class="faq-a">Nein. Ein Coaching, wie auch wingwave®, ist weder durch die allgemeine Krankenversicherung noch durch die Zusatzversicherung abgedeckt.</div>
+          </div>
+          <div class="faq" onclick="this.classList.toggle('open')">
+            <div class="faq-q">Wie bezahle ich?</div>
+            <div class="faq-a">Die Bezahlung erfolgt direkt nach der Sitzung — wahlweise bar oder ganz einfach per TWINT.</div>
+          </div>
+          <div class="faq" onclick="this.classList.toggle('open')">
+            <div class="faq-q">Was, wenn ich kurzfristig absagen muss?</div>
+            <div class="faq-a">Abmeldungen weniger als 24 Stunden vor dem Termin werden teilweise oder vollumfänglich in Rechnung gestellt.</div>
+          </div>
+          <div class="faq" onclick="this.classList.toggle('open')">
+            <div class="faq-q">Was, wenn mein Budget die Ansätze nicht zulässt?</div>
+            <div class="faq-a">Sag es mir bitte. Wann immer möglich, finden wir gemeinsam eine Lösung.</div>
+          </div>
+          <div class="faq" onclick="this.classList.toggle('open')">
+            <div class="faq-q">Ist Coaching dasselbe wie Therapie?</div>
+            <div class="faq-a">Nein. Ich stelle keine Diagnosen, werte und interpretiere nicht und gebe auch keine Heilversprechen. Die Antworten stecken bereits in dir — ich agiere als deine Prozessbegleiterin. wingwave®-Coaching ist keine Psychotherapie und kann eine solche nicht ersetzen.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ ÜBER YVONNE ============ -->
+  <div class="page" id="page-ueber">
+    <div class="subhero">
+      <div class="wrap">
+        <div>
+          <div class="crumb"><span onclick="go('home')" style="cursor:pointer">Home</span> · Über Yvonne</div>
+          <span class="eyebrow">Über mich</span>
+          <h1>Yvonne Lüdi — <em style="font-style:italic;color:var(--olive)">Psychologische Begleiterin, Stärkefinderin & Herzensmensch</em></h1>
+          <p>Mit Tiefgang. Mit Struktur. Mit Herz.</p>
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="go('buchen')">Kennenlerngespräch buchen</button>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="about-full">
+          <aside class="about-sidebar">
+            <div class="about-portrait"></div>
+            <div class="qual-list">
+              <h4>Expertise & Hintergrund</h4>
+              <ul>
+                <li>Psychosoziale Beraterin SGfB (in Ausbildung)</li>
+                <li>Dipl. Persönlichkeits- & Life Coach CIS, Zürich</li>
+                <li>Dipl. Resilienz- & Stress Coach CIS, Zürich</li>
+                <li>Certified wingwave®-Coach (Besser-Siegmund-Institut Hamburg)</li>
+                <li>Certified Integral Coach CIS, Zürich</li>
+                <li>Masterclass «Die Sprache des Nervensystems», Verena König</li>
+                <li>1 Jahr Psychologiestudium Uni Freiburg</li>
+                <li>2 Jahre Theologiestudium</li>
+                <li>MPA</li>
+                <li>Langjährige dipl. med. Fachberatung in 3 Landessprachen</li>
+              </ul>
+            </div>
+          </aside>
+          <div class="about-body">
+            <h2>Wer ich bin</h2>
+            <p>Seit jeher fasziniert mich der Mensch hinter der Fassade — sein inneres Erleben, seine Prägungen, seine Einzigartigkeit, seine Konflikte und ungenutzten Stärken. Ich sehe nicht nur das, was sichtbar ist. <strong>Ich sehe dich.</strong></p>
+            <p>Als empathische Begleiterin und kraftvolle Stärkefinderin habe ich die Vision, Menschen darin zu unterstützen, ihre Ziele mutig zu verfolgen und ihr Leben bewusst und selbstbestimmt zu gestalten — sie zum Leuchten und in ihre Kraft zu bringen.</p>
+            <p>Ich liebe was ich tue. Meine Arbeit ist mehr als Job oder Beruf — vielmehr Berufung.</p>
+
+            <h2>Wie ich arbeite</h2>
+            <p>Ich verbinde psychologisches Wissen, Neurosystemische Arbeit, Coaching-Know-how und langjährige Erfahrung im medizinischen Umfeld zu einem ganzheitlichen Ansatz.</p>
+
+            <h2>Was mich ausmacht</h2>
+            <div class="values">
+              <div class="value">
+                <h4>Empathie & Intuition</h4>
+                <p>Echte Empathie und feinfühlige Intuition für das, was unter der Oberfläche liegt.</p>
+              </div>
+              <div class="value">
+                <h4>Offenheit & Ehrlichkeit</h4>
+                <p>Ich sage, was ich sehe — auch wenn es unbequem ist.</p>
+              </div>
+              <div class="value">
+                <h4>Klarheit, die Halt gibt</h4>
+                <p>Struktur und Klarheit in deinem Prozess — damit Veränderung greifbar wird.</p>
+              </div>
+              <div class="value">
+                <h4>Herzlichkeit & Humor</h4>
+                <p>Auch bei schweren Themen darf Wärme und Leichtigkeit dabei sein.</p>
+              </div>
+              <div class="value">
+                <h4>Sichere Begleitung</h4>
+                <p>Professionell, geschützt, vertraulich — ein Raum für alles, was sein darf.</p>
+              </div>
+              <div class="value">
+                <h4>Lösungsorientiert</h4>
+                <p>Ein Blick fürs Wesentliche, das dich wirklich voranbringt.</p>
+              </div>
+            </div>
+
+            <h2>Wofür ich stehe</h2>
+            <p>Für ein Coaching, das nicht nur «gut tut», sondern <strong>wirkt</strong>. Für echte Veränderung — nachhaltig und progressiv. Für Mut, Klarheit, innere Freiheit und Selbstannahme.</p>
+
+            <h2>Qualitätssiegel</h2>
+            <p>wingwave® wurde von Diplom-Psychologen entwickelt; die Wirksamkeit konnte mit über 20 Hochschulstudien bestätigt werden — wingwave® ist ISO-zertifiziert. Meine Coaching-Ausbildungen sind nach internationalen Richtlinien der ICI / ECA geprüft und anerkannt. Ich achte die Berufsgrundsätze der Swiss Coaching Association (SCA) und der European Coaching Association.</p>
+
+            <div style="margin-top:48px;padding:32px;background:var(--bg-alt);border-radius:var(--radius)">
+              <h3 style="margin-bottom:10px">Lust auf ein erstes Gespräch?</h3>
+              <p style="margin-bottom:20px">15 Minuten am Telefon, kostenlos und unverbindlich.</p>
+              <button class="btn btn-primary" onclick="go('buchen')">Termin buchen →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ ANGEBOTE ============ -->
+  <div class="page" id="page-angebote">
+    <div class="subhero">
+      <div class="wrap">
+        <div>
+          <div class="crumb"><span onclick="go('home')" style="cursor:pointer">Home</span> · Angebote</div>
+          <span class="eyebrow">Für dich</span>
+          <h1>Vier Wege, <em style="font-style:italic;color:var(--olive)">einen vorwärts</em> zu gehen.</h1>
+          <p>Wähle das Format, das zu deinem Anliegen passt. Im Zweifel: starte mit dem kostenlosen Kennenlerngespräch.</p>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="offer-grid">
+          <div class="offer">
+            <div class="offer-img"><span class="offer-img-label">Stress & Resilienz</span></div>
+            <div class="offer-body">
+              <h3>Stress- und Resilienzcoaching</h3>
+              <div class="offer-meta"><span>⏱ 60/90 Min.</span><span>📍 Praxis · Zoom · Spaziergang</span><span>👤 1:1</span></div>
+              <p>Wenn du dich ausgelaugt und fremdgesteuert fühlst, ständig über deine Grenzen gehst, schlecht delegieren kannst oder Mühe mit Schlaf hast. Wir reflektieren deine Denk- und Handlungsmuster, erarbeiten Bewältigungsstrategien und stärken deine Resilienz.</p>
+              <div class="offer-foot">
+                <div class="offer-price">CHF 150<small>60 Min. · 90 Min. CHF 225</small></div>
+                <button class="btn btn-primary" onclick="go('buchen')">Buchen</button>
+              </div>
+            </div>
+          </div>
+          <div class="offer">
+            <div class="offer-img terra"><span class="offer-img-label">wingwave®</span></div>
+            <div class="offer-body">
+              <h3>wingwave®-Coaching</h3>
+              <div class="offer-meta"><span>⏱ 60/90 Min.</span><span>📍 Solothurn</span><span>👤 1:1</span></div>
+              <p>Kurzzeit-Coaching mit «wachen» REM-Phasen (geführte Augenbewegungen). Wirksam bei Prüfungsangst, Phobien, Traumata, Blockaden, Auftritts-Stress und für Spitzenleistung. ISO-zertifiziert, über 20 Hochschulstudien.</p>
+              <div class="offer-foot">
+                <div class="offer-price">CHF 150<small>60 Min. · 90 Min. CHF 225</small></div>
+                <button class="btn btn-primary" onclick="go('wingwave')">Mehr erfahren</button>
+              </div>
+            </div>
+          </div>
+          <div class="offer">
+            <div class="offer-img sand"><span class="offer-img-label">Persönlichkeit & Life</span></div>
+            <div class="offer-body">
+              <h3>Persönlichkeits- und Lifecoaching</h3>
+              <div class="offer-meta"><span>⏱ 60/90 Min.</span><span>📍 Praxis · Zoom · Spaziergang</span><span>👤 1:1</span></div>
+              <p>Begleitung bei emotionalen Themen und Krisensituationen — schmerzliche Trennungen, Vertrauensverlust, schwierige Beziehungen, fehlender Respekt am Arbeitsplatz, Einsamkeit trotz Umfeld. Integral-psychologische Prozessbegleitung.</p>
+              <div class="offer-foot">
+                <div class="offer-price">CHF 150<small>60 Min. · 90 Min. CHF 225</small></div>
+                <button class="btn btn-primary" onclick="go('buchen')">Buchen</button>
+              </div>
+            </div>
+          </div>
+          <div class="offer">
+            <div class="offer-img dark"><span class="offer-img-label">Paare/Gruppen</span></div>
+            <div class="offer-body">
+              <h3>Coaching für Paare oder Gruppen</h3>
+              <div class="offer-meta"><span>⏱ 60/90 Min.</span><span>👥 ab 2 Personen</span></div>
+              <p>Coaching im Paar- oder Gruppensetting. Für gemeinsame Themen, Beziehungsdynamiken oder Team-Reflexion.</p>
+              <div class="offer-foot">
+                <div class="offer-price">CHF 180<small>60 Min. · 90 Min. CHF 270</small></div>
+                <button class="btn btn-primary" onclick="go('buchen')">Buchen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:60px">
+          <div class="section-head">
+            <span class="eyebrow">Was du erwarten kannst</span>
+            <h2>Sechs Prinzipien meiner Arbeit</h2>
+          </div>
+          <div class="values">
+            <div class="value"><h4>Wertschätzung & Vertrauen</h4><p>Wertfrei, empathisch und unterstützend.</p></div>
+            <div class="value"><h4>Klare Zielfindung</h4><p>Jede Sitzung hat ein klar definiertes Ziel, das wir fokussieren.</p></div>
+            <div class="value"><h4>Deine Ressourcen</h4><p>Dein Wissen, deine Erfahrung, deine Stärken — wir nutzen, was schon da ist.</p></div>
+            <div class="value"><h4>Individualität</h4><p>Jedes Coaching wird auf dich und deine Bedürfnisse abgestimmt.</p></div>
+            <div class="value"><h4>Reflexion</h4><p>Die Frage als wertvollstes Instrument — du findest deine eigene Lösung.</p></div>
+            <div class="value"><h4>Progress</h4><p>Durch Zuhören, gezielte Fragen und Aktivierung von Ressourcen geschieht Wachstum.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt-section">
+      <div class="wrap-narrow" style="text-align:center">
+        <span class="eyebrow">Unsicher, was passt?</span>
+        <h2>15 Minuten am Telefon, kostenlos.</h2>
+        <p class="lead" style="margin:14px auto 28px">Im Kennenlerngespräch klären wir dein Anliegen und finden gemeinsam das richtige Format. Ohne Verpflichtung.</p>
+        <button class="btn btn-primary btn-lg" onclick="go('buchen')">Kennenlerngespräch buchen</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ WINGWAVE ============ -->
+  <div class="page" id="page-wingwave">
+    <div class="subhero">
+      <div class="wrap">
+        <div>
+          <div class="crumb"><span onclick="go('home')" style="cursor:pointer">Home</span> · wingwave</div>
+          <span class="eyebrow">Methode</span>
+          <h1>wingwave® — <em style="font-style:italic;color:var(--terra)">Kurzzeit-Coaching mit «wachen» REM-Phasen.</em></h1>
+          <p>In nur wenigen Sitzungen zu spürbarer Steigerung von Leistung, Kreativität und Mentalfitness — Leistungsstress wird rasch abgebaut, Blockaden lösen sich auf.</p>
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="go('buchen')">wingwave®-Termin buchen</button>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="ww-explain">
+          <div>
+            <span class="eyebrow">Was ist wingwave®</span>
+            <h2>Wache REM-Phasen — der Schlüssel zur Verarbeitung.</h2>
+            <p style="margin:18px 0">wingwave erzeugt «wache» REM-Phasen (Rapid Eye Movement), die wir Menschen sonst nur im nächtlichen Traumschlaf durchlaufen. Dabei führe ich mit schnellen Handbewegungen deinen Blick horizontal hin und her.</p>
+            <p>Die Gehirnforschung hat nachgewiesen, dass diese wachen Augenbewegungen deutlich stresslindernde Reaktionen in verschiedenen Gehirnarealen auslösen. Sie aktivieren den präfrontalen Cortex und verbessern die Vernetzungsleistung zwischen den Gehirnhälften.</p>
+            <p style="margin-top:14px">Mit dem <strong>Myostatiktest</strong> — einem besonders gut beforschten Muskelfeedback-Instrument — bestimmen wir vorher das genaue Thema und überprüfen nachher die Wirksamkeit.</p>
+          </div>
+          <div class="ww-visual"><span>≈</span></div>
+        </div>
+
+        <div style="margin-top:60px">
+          <div class="section-head"><span class="eyebrow">Ablauf</span><h2>In acht Schritten</h2></div>
+          <div class="ww-steps">
+            <div class="ww-step"><span class="ww-step-num">01</span><h4>Thema erarbeiten</h4><p>In einem ausführlichen Gespräch klären wir gemeinsam dein Thema.</p></div>
+            <div class="ww-step"><span class="ww-step-num">02</span><h4>Myostatiktest</h4><p>Wir bestimmen dein belastendes Thema punktgenau.</p></div>
+            <div class="ww-step"><span class="ww-step-num">03</span><h4>Intensität einstufen</h4><p>Du beschreibst Sinneseindrücke und Körperempfindungen.</p></div>
+            <div class="ww-step"><span class="ww-step-num">04</span><h4>Neuverarbeitung</h4><p>Geführte Augenbewegungen verarbeiten das Erlebnis neu.</p></div>
+            <div class="ww-step"><span class="ww-step-num">05</span><h4>Verankerung</h4><p>Die neue positive Kognition wird wiederholt und gefestigt.</p></div>
+            <div class="ww-step"><span class="ww-step-num">06</span><h4>Skalierung</h4><p>Du skalierst deine Befindlichkeit nach der Intervention.</p></div>
+            <div class="ww-step"><span class="ww-step-num">07</span><h4>Erneuter Test</h4><p>Der Myostatiktest prüft, ob das Thema noch Anspannung erzeugt.</p></div>
+            <div class="ww-step"><span class="ww-step-num">08</span><h4>Follow-up</h4><p>In einer Folgesitzung prüfen wir die Stabilität der Veränderung.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt-section">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Drei Coaching-Bereiche</span><h2>Wo wingwave® eingesetzt wird</h2></div>
+        <div class="cards-3">
+          <div class="pcard">
+            <div class="pcard-icon">⚡</div>
+            <h3>Regulation von Leistungsstress</h3>
+            <p>Performance Stress Imprinting (PSI). Effektiver Ausgleich bei sozialen Spannungen, Rampenlicht-Stress, Flugangst, Schlafmangel — du fühlst dich rasch wieder energievoll und konfliktstark.</p>
+          </div>
+          <div class="pcard">
+            <div class="pcard-icon">↗</div>
+            <h3>Ressourcen-Coaching</h3>
+            <p>Für Erfolgsthemen: Kreativität, Selbstbild, überzeugende Ausstrahlung, Selbstmotivation, Ziel-Visualisierung, mentale Vorbereitung auf Auftritte oder Sportwettkämpfe (in-vivo-Coaching).</p>
+          </div>
+          <div class="pcard">
+            <div class="pcard-icon">◯</div>
+            <h3>Belief-Coaching</h3>
+            <p>Einschränkende Glaubenssätze werden bewusst gemacht und in Ressource-Beliefs verwandelt — für eine emotional stabile Basis, die auch anspruchsvollen Belastungen standhält.</p>
+          </div>
+        </div>
+        <p style="text-align:center;margin-top:36px;font-size:13.5px;color:var(--ink-mute);font-style:italic">wingwave®-Coaching ist keine Psychotherapie und kann eine solche nicht ersetzen.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ EVENTS ============ -->
+  <div class="page" id="page-events">
+    <div class="subhero">
+      <div class="wrap">
+        <div>
+          <div class="crumb"><span onclick="go('home')" style="cursor:pointer">Home</span> · Events</div>
+          <span class="eyebrow">Upcoming events</span>
+          <h1>Workshops, Meditationen <em style="font-style:italic;color:var(--olive)">& Retreats</em></h1>
+          <p>Termine in geschützter Atmosphäre — für alle, die in der Gruppe lernen und üben wollen.</p>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div style="display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap">
+          <button class="btn btn-outline" style="padding:8px 16px;font-size:13px">Alle</button>
+          <button class="btn btn-text" style="padding:8px 16px;font-size:13px">Meditationen</button>
+          <button class="btn btn-text" style="padding:8px 16px;font-size:13px">Workshops</button>
+        </div>
+
+        <div class="events-grid">
+          <div class="event">
+            <div class="event-date"><span class="day">21</span><span class="month">Mai</span><span class="year">2026</span></div>
+            <div class="event-body">
+              <span class="event-tag">Meditation</span>
+              <h3>Meditation Dankbarkeit — Glücksgefühl & innere Zufriedenheit</h3>
+              <p style="font-size:13.5px">Geführte Meditation am Donnerstagabend. Nächste Termine: 11.06., 09.07.2026.</p>
+              <div class="event-meta"><span>🕐 17:30–18:30</span><span>CHF 30</span></div>
+            </div>
+          </div>
+          <div class="event">
+            <div class="event-date"><span class="day">29</span><span class="month">Mai</span><span class="year">2026</span></div>
+            <div class="event-body">
+              <span class="event-tag">Meditation</span>
+              <h3>Geführte Meditation: Selbstheilung aktivieren</h3>
+              <p style="font-size:13.5px">Tiefe Entspannung, geleitet durch Yvonnes Stimme. Nächster Termin: 26.06.2026.</p>
+              <div class="event-meta"><span>🕐 Abendtermin</span><span>CHF 30</span></div>
+            </div>
+          </div>
+          <div class="event">
+            <div class="event-date"><span class="day">04</span><span class="month">Jun</span><span class="year">2026</span></div>
+            <div class="event-body">
+              <span class="event-tag">Meditation</span>
+              <h3>Morgenmeditation Achtsamkeit und Selbstliebe</h3>
+              <p style="font-size:13.5px">Geführte Meditation am Donnerstagmorgen. Nächster Termin: 02.07.2026.</p>
+              <div class="event-meta"><span>🕐 09:30–10:30</span><span>CHF 30</span></div>
+            </div>
+          </div>
+          <div class="event">
+            <div class="event-date"><span class="day">11</span><span class="month">Jun</span><span class="year">2026</span></div>
+            <div class="event-body">
+              <span class="event-tag">Meditation</span>
+              <h3>Meditation Dankbarkeit (Folgetermin)</h3>
+              <p style="font-size:13.5px">Glücksgefühl steigern und innere Zufriedenheit finden.</p>
+              <div class="event-meta"><span>🕐 17:30–18:30</span><span>CHF 30</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:36px;padding:24px;background:var(--bg-alt);border-radius:var(--radius);font-size:14px;color:var(--ink-soft)">
+          <strong style="color:var(--olive-dark)">Anmeldung:</strong> Meditationen und Workshops über das Anmeldeformular auf der Kontaktseite — bitte Datum und Anlass vermerken.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ PREISE ============ -->
+  <div class="page" id="page-preise">
+    <div class="subhero">
+      <div class="wrap">
+        <div>
+          <div class="crumb"><span onclick="go('home')" style="cursor:pointer">Home</span> · Preise</div>
+          <span class="eyebrow">Deine Investition in dich</span>
+          <h1>Honorar — <em style="font-style:italic;color:var(--olive)">transparent</em></h1>
+          <p>Kostenloses Kennenlerngespräch am Telefon (15 Min.). Eine Sitzung dauert 60 bis 90 Min. und richtet sich nach deinen Bedürfnissen und Themen.</p>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="pricing">
+          <div class="price-card">
+            <h3>Einzel-Coaching</h3>
+            <p class="sub">60 oder 90 Minuten</p>
+            <div class="price-amt">CHF 150<small>/ 60 Min.</small></div>
+            <ul>
+              <li>60 Min. CHF 150.- (danach immer auf 15 Min.)</li>
+              <li>90 Min. CHF 225.-</li>
+              <li>Praxis · Zoom · Spaziergang</li>
+              <li>Vor- und Nachbearbeitung inkl.</li>
+            </ul>
+            <button class="btn btn-outline" onclick="go('buchen')">Einzeln buchen</button>
+          </div>
+
+          <div class="price-card feat">
+            <h3>Package Einzel-Coaching</h3>
+            <p class="sub">3 Sitzungen</p>
+            <div class="price-amt">CHF 430<small>/ 3 × 60 Min.</small></div>
+            <ul>
+              <li>3 × 60 Min. CHF 430.-</li>
+              <li>3 × 90 Min. CHF 650.-</li>
+              <li>Für strukturierte Prozessbegleitung</li>
+              <li>Längere Begleitung gemäss Absprache</li>
+            </ul>
+            <button class="btn btn-primary" onclick="go('buchen')">Package buchen</button>
+          </div>
+
+          <div class="price-card">
+            <h3>wingwave®-Coaching</h3>
+            <p class="sub">Einzeln oder Package</p>
+            <div class="price-amt">CHF 150<small>/ 60 Min.</small></div>
+            <ul>
+              <li>60 Min. CHF 150.- (danach auf 15 Min.)</li>
+              <li>90 Min. CHF 225.-</li>
+              <li>Package 3 × 60 Min. CHF 430.-</li>
+              <li>Package 3 × 90 Min. CHF 650.-</li>
+            </ul>
+            <button class="btn btn-outline" onclick="go('buchen')">wingwave® buchen</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;margin-top:32px;display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:center">
+          <div>
+            <span class="eyebrow">Weitere Formate</span>
+            <h3 style="margin-top:6px">Paare & Gruppen, Kennenlernen</h3>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px;font-size:14.5px">
+            <div><strong style="color:var(--olive-dark)">Paare/Gruppen 60 Min.</strong><br/>CHF 180.- (ab 2 Pers.)</div>
+            <div><strong style="color:var(--olive-dark)">Paare/Gruppen 90 Min.</strong><br/>CHF 270.- (ab 2 Pers.)</div>
+            <div><strong style="color:var(--olive-dark)">Kennenlerngespräch</strong><br/>15 Min. am Telefon, kostenlos</div>
+            <div><strong style="color:var(--olive-dark)">Meditationen</strong><br/>ab CHF 30.-</div>
+          </div>
+        </div>
+
+        <div style="margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+          <div class="contact-block"><h4>💳 Bezahlung</h4><p>Direkt nach der Sitzung — wahlweise bar oder per TWINT.</p></div>
+          <div class="contact-block"><h4>📅 Absage</h4><p>Abmeldungen weniger als 24 Stunden vor dem Termin werden teilweise oder vollumfänglich in Rechnung gestellt.</p></div>
+          <div class="contact-block"><h4>🏥 Krankenkasse</h4><p>Coaching wie auch wingwave® sind weder durch die allgemeine Krankenversicherung noch durch die Zusatzversicherung abgedeckt.</p></div>
+        </div>
+
+        <div style="margin-top:32px;padding:24px;background:var(--bg-alt);border-radius:var(--radius);font-size:14.5px;color:var(--ink-soft)">
+          <strong style="color:var(--olive-dark)">Hinweis zum Budget:</strong> Falls dein Budget diese Ansätze nicht zulässt, bitte sag es mir. Wann immer möglich, finden wir gemeinsam eine Lösung.
+        </div>
+      </div>
+    </section>
+
+    <section class="alt-section">
+      <div class="wrap-narrow" style="text-align:center">
+        <h2>Fragen zu den Preisen?</h2>
+        <p class="lead" style="margin:14px auto 28px">Im Kennenlerngespräch klären wir alles — auch, welches Format und welche Frequenz wirklich Sinn macht.</p>
+        <button class="btn btn-primary btn-lg" onclick="go('buchen')">Kostenloses Gespräch buchen</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ BUCHEN ============ -->
+  <div class="page" id="page-buchen">
+    <div class="subhero">
+      <div class="wrap">
+        <div>
+          <div class="crumb"><span onclick="go('home')" style="cursor:pointer">Home</span> · Termin buchen</div>
+          <span class="eyebrow">In 3 Schritten</span>
+          <h1>Termin <em style="font-style:italic;color:var(--olive)">direkt buchen</em></h1>
+          <p>Wähle Format, Datum und Uhrzeit. Du bekommst sofort eine Bestätigung per E-Mail.</p>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="booking-flow">
+          <div class="booking-stepper">
+            <div class="step-row done">
+              <div class="step-circle">1</div>
+              <div><h4>Format wählen</h4><small>Welche Session?</small></div>
+            </div>
+            <div class="step-row active">
+              <div class="step-circle">2</div>
+              <div><h4>Datum & Zeit</h4><small>Verfügbare Slots</small></div>
+            </div>
+            <div class="step-row">
+              <div class="step-circle">3</div>
+              <div><h4>Deine Daten</h4><small>Kontakt & Anliegen</small></div>
+            </div>
+            <div class="step-row">
+              <div class="step-circle">✓</div>
+              <div><h4>Bestätigung</h4><small>Per E-Mail</small></div>
+            </div>
+          </div>
+
+          <div class="booking-panel">
+            <h2>Schritt 1 · Wähle dein Format</h2>
+            <p>Im Zweifel: starte mit dem kostenlosen Kennenlerngespräch am Telefon.</p>
+
+            <div class="type-grid">
+              <div class="type-card selected">
+                <div class="type-card-head">
+                  <h4>Kennenlerngespräch</h4>
+                  <span class="type-price free">Gratis</span>
+                </div>
+                <p>Wir klären dein Anliegen am Telefon. Ohne Verpflichtung.</p>
+                <div class="type-meta"><span>⏱ 15 Min.</span><span>☎ Telefon</span></div>
+              </div>
+              <div class="type-card">
+                <div class="type-card-head">
+                  <h4>Einzel-Coaching</h4>
+                  <span class="type-price">CHF 150 / 225</span>
+                </div>
+                <p>60 oder 90 Min. — in der Praxis, online per Zoom oder beim Spaziergang.</p>
+                <div class="type-meta"><span>⏱ 60/90 Min.</span><span>📍 Praxis · Zoom · Spaziergang</span></div>
+              </div>
+              <div class="type-card">
+                <div class="type-card-head">
+                  <h4>wingwave®-Coaching</h4>
+                  <span class="type-price">CHF 150 / 225</span>
+                </div>
+                <p>Kurzzeit-Coaching mit «wachen» REM-Phasen. ISO-zertifiziert.</p>
+                <div class="type-meta"><span>⏱ 60/90 Min.</span><span>📍 Solothurn</span></div>
+              </div>
+              <div class="type-card">
+                <div class="type-card-head">
+                  <h4>Paare / Gruppen</h4>
+                  <span class="type-price">CHF 180 / 270</span>
+                </div>
+                <p>Coaching im Paar- oder Gruppensetting (ab 2 Personen).</p>
+                <div class="type-meta"><span>⏱ 60/90 Min.</span><span>👥 ab 2 Pers.</span></div>
+              </div>
+            </div>
+
+            <hr style="margin:36px 0;border:none;border-top:1px solid var(--line)"/>
+
+            <h2 style="font-size:1.4rem">Schritt 2 · Datum & Uhrzeit</h2>
+            <div class="cal">
+              <div class="cal-head">
+                <h3>Juni 2026</h3>
+                <div class="cal-nav"><button>‹</button><button>›</button></div>
+              </div>
+              <div class="cal-grid">
+                <div class="cal-dow">Mo</div><div class="cal-dow">Di</div><div class="cal-dow">Mi</div><div class="cal-dow">Do</div><div class="cal-dow">Fr</div><div class="cal-dow">Sa</div><div class="cal-dow">So</div>
+                <div class="cal-day muted">26</div><div class="cal-day muted">27</div><div class="cal-day muted">28</div><div class="cal-day muted">29</div><div class="cal-day muted">30</div><div class="cal-day muted">31</div><div class="cal-day avail">1</div>
+                <div class="cal-day avail">2</div><div class="cal-day">3</div><div class="cal-day avail">4</div><div class="cal-day avail">5</div><div class="cal-day none">6</div><div class="cal-day none">7</div><div class="cal-day avail">8</div>
+                <div class="cal-day avail">9</div><div class="cal-day selected">10</div><div class="cal-day avail">11</div><div class="cal-day">12</div><div class="cal-day avail">13</div><div class="cal-day none">14</div><div class="cal-day avail">15</div>
+                <div class="cal-day avail">16</div><div class="cal-day avail">17</div><div class="cal-day">18</div><div class="cal-day avail">19</div><div class="cal-day avail">20</div><div class="cal-day none">21</div><div class="cal-day avail">22</div>
+                <div class="cal-day avail">23</div><div class="cal-day">24</div><div class="cal-day avail">25</div><div class="cal-day avail">26</div><div class="cal-day avail">27</div><div class="cal-day none">28</div><div class="cal-day avail">29</div>
+                <div class="cal-day avail">30</div><div class="cal-day muted">1</div><div class="cal-day muted">2</div><div class="cal-day muted">3</div><div class="cal-day muted">4</div><div class="cal-day muted">5</div><div class="cal-day muted">6</div>
+              </div>
+              <div class="slots">
+                <h4>Verfügbare Zeiten · Mi 10. Juni</h4>
+                <div class="slot-grid">
+                  <div class="slot">09:00</div>
+                  <div class="slot selected">10:30</div>
+                  <div class="slot">14:00</div>
+                  <div class="slot">15:30</div>
+                  <div class="slot">17:00</div>
+                  <div class="slot">18:30</div>
+                </div>
+              </div>
+            </div>
+
+            <hr style="margin:36px 0;border:none;border-top:1px solid var(--line)"/>
+
+            <h2 style="font-size:1.4rem">Schritt 3 · Deine Daten</h2>
+            <div class="summary">
+              <div><small>Format</small><span>Kennenlerngespräch · 15 Min. am Telefon</span></div>
+              <div><small>Termin</small><span>Mi, 10. Juni 2026 · 10:30 Uhr</span></div>
+              <div><small>Preis</small><span style="color:var(--olive-dark);font-weight:600">Kostenlos</span></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-row"><label>Vorname</label><input type="text" placeholder="Maria"/></div>
+              <div class="form-row"><label>Nachname</label><input type="text" placeholder="Beispiel"/></div>
+              <div class="form-row"><label>E-Mail</label><input type="email" placeholder="maria@beispiel.ch"/></div>
+              <div class="form-row"><label>Telefon</label><input type="tel" placeholder="+41 79 ..."/></div>
+              <div class="form-row full"><label>Was ist dein Anliegen? (optional)</label><textarea placeholder="Was beschäftigt dich gerade? Worum geht es?"></textarea></div>
+              <div class="form-row full" style="flex-direction:row;align-items:flex-start;gap:10px;margin-top:8px"><input type="checkbox" id="dsgvo" style="margin-top:4px"/><label for="dsgvo" style="font-size:13px;font-weight:400">Ich habe die <a href="#" style="color:var(--olive-dark);text-decoration:underline">Datenschutzerklärung</a> gelesen und stimme zu.</label></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)">
+              <button class="btn btn-text">← Zurück</button>
+              <button class="btn btn-primary btn-lg">Termin verbindlich buchen →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ KONTAKT ============ -->
+  <div class="page" id="page-kontakt">
+    <div class="subhero">
+      <div class="wrap">
+        <div>
+          <div class="crumb"><span onclick="go('home')" style="cursor:pointer">Home</span> · Kontakt</div>
+          <span class="eyebrow">Kontakt</span>
+          <h1>Lass uns <em style="font-style:italic;color:var(--olive)">in Kontakt treten.</em></h1>
+          <p>Per Formular, Telefon oder E-Mail — oder direkt einen Termin buchen.</p>
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="go('buchen')">Lieber direkt buchen →</button>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-block">
+              <h4>📍 Praxis-Adresse</h4>
+              <p>Coaching for more<br/>Yvonne Lüdi<br/>Rossmarktplatz 1<br/>4. Stock<br/>4500 Solothurn</p>
+              <p style="margin-top:10px;font-size:13px;color:var(--ink-mute)">Helle Praxis nähe Bahnhof Solothurn. Coaching findet wahlweise in der Praxis, online per Zoom oder bei einem Spaziergang im Freien statt.</p>
+            </div>
+            <div class="contact-block">
+              <h4>🕐 Öffnungszeiten <small style="font-weight:400;color:var(--ink-mute);font-size:12px">(nur auf Voranmeldung)</small></h4>
+              <p style="font-family:'Inter';font-size:13.5px;line-height:1.85">
+                Montag · 08:30 – 16:00<br/>
+                Dienstag · 07:45 – 16:00<br/>
+                Mittwoch · 07:45 – 12:00<br/>
+                Donnerstag · 07:45 – 19:00<br/>
+                Freitag · 07:45 – 20:00<br/>
+                <small style="color:var(--ink-mute)">nach Absprache auch abends oder samstags möglich</small>
+              </p>
+            </div>
+            <div class="contact-block">
+              <h4>💳 Bezahlung</h4>
+              <p>Direkt nach der Sitzung — bar oder per TWINT.</p>
+            </div>
+          </div>
+          <div>
+            <div class="map"></div>
+            <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;margin-top:24px">
+              <h3 style="margin-bottom:8px">Anmeldung Meditation oder Workshop</h3>
+              <p style="font-size:13.5px;color:var(--ink-mute);margin-bottom:18px">Bitte Datum und Anlass vermerken.</p>
+              <div class="form-grid">
+                <div class="form-row"><label>Vorname</label><input type="text"/></div>
+                <div class="form-row"><label>Nachname</label><input type="text"/></div>
+                <div class="form-row full"><label>E-Mail</label><input type="email"/></div>
+                <div class="form-row full"><label>Nachricht / Anliegen</label><textarea placeholder="Datum und Anlass des Workshops oder der Meditation..."></textarea></div>
+              </div>
+              <button class="btn btn-primary" style="margin-top:20px">Absenden</button>
+            </div>
+            <div style="background:var(--bg-alt);border-radius:var(--radius);padding:20px 24px;margin-top:20px;font-size:13.5px;color:var(--ink-soft)">
+              <strong style="color:var(--olive-dark)">Für ein Coaching:</strong> reserviere direkt deinen Termin über die <a onclick="go('buchen')" style="color:var(--olive-dark);cursor:pointer;text-decoration:underline">Online-Buchung</a> — kostenloses Kennenlerngespräch oder Coaching-Sitzung.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="foot-inner">
+      <div>
+        <div class="foot-brand">Coaching for more</div>
+        <p class="foot-tag">Yvonne Lüdi<br/>Rossmarktplatz 1, 4. Stock<br/>4500 Solothurn</p>
+        <p class="foot-tag" style="margin-top:14px;font-style:italic">Psychologische Begleiterin, Stärkefinderin & Herzensmensch</p>
+      </div>
+      <div class="foot-col">
+        <h4>Angebote</h4>
+        <ul>
+          <li><a onclick="go('angebote')">Stress- und Resilienzcoaching</a></li>
+          <li><a onclick="go('wingwave')">wingwave®</a></li>
+          <li><a onclick="go('angebote')">Persönlichkeits- & Lifecoaching</a></li>
+          <li><a onclick="go('angebote')">Paare / Gruppen</a></li>
+          <li><a onclick="go('events')">Workshops & Meditationen</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Praxis</h4>
+        <ul>
+          <li><a onclick="go('ueber')">Über Yvonne</a></li>
+          <li><a onclick="go('preise')">Honorar</a></li>
+          <li><a onclick="go('events')">Upcoming Events</a></li>
+          <li><a onclick="go('kontakt')">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Direkt buchen</h4>
+        <ul>
+          <li><a onclick="go('buchen')">Kennenlerngespräch (15 Min.)</a></li>
+          <li><a onclick="go('buchen')">Einzel-Coaching</a></li>
+          <li><a onclick="go('buchen')">wingwave®-Coaching</a></li>
+          <li><a onclick="go('buchen')">Paare / Gruppen</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Yvonne Lüdi · Coaching for more · <a href="#">Datenschutz</a> · <a href="#">Impressum</a></div>
+      <div class="foot-social"><a>in</a><a>ig</a><a>fb</a></div>
+    </div>
+  </footer>
+
+<!-- Theme Switcher -->
+<div class="theme-switch" role="group" aria-label="Farbschema wählen">
+  <span class="theme-switch-label">Theme</span>
+  <button class="theme-opt active" data-theme-opt="warm" onclick="setTheme('warm')">
+    <span class="theme-dot warm"></span>Warm
+  </button>
+  <button class="theme-opt" data-theme-opt="cool" onclick="setTheme('cool')">
+    <span class="theme-dot cool"></span>Original
+  </button>
+</div>
+
+<script>
+  function go(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-'+id).classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+    const navLink = document.querySelector('[data-nav="'+id+'"]');
+    if(navLink) navLink.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function setTheme(theme){
+    if(theme === 'warm'){
+      document.body.removeAttribute('data-theme');
+    } else {
+      document.body.setAttribute('data-theme', theme);
+    }
+    document.querySelectorAll('.theme-opt').forEach(o=>o.classList.remove('active'));
+    document.querySelector('[data-theme-opt="'+theme+'"]').classList.add('active');
+    try { localStorage.setItem('cfm-theme', theme); } catch(e){}
+  }
+
+  // Restore saved theme on load
+  try {
+    const saved = localStorage.getItem('cfm-theme');
+    if(saved === 'cool') setTheme('cool');
+  } catch(e){}
+</script>
+
+</body>
+</html>
